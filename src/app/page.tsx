@@ -24,15 +24,11 @@ async function LinkBioContent() {
     .order('sort_order', { ascending: true })
 
   const avatarSrc = profile?.avatar_url || '/logo-ic.png'
-  const filteredLinks = (links || []).filter(
-    (link) =>
-      !/correo|email|mail/i.test(link.title || '') &&
-      !(link.url || '').startsWith('mailto:')
-  )
 
   return (
     <div className="relative z-10 w-full max-w-md flex flex-col items-center gap-6">
-      <div className="ic-glitch-hover relative w-28 h-28 rounded-2xl bg-neutral-950/90 border border-red-500/50 shadow-[0_0_38px_rgba(239,68,68,0.32)] overflow-hidden flex items-center justify-center">
+      {/* Avatar IC con halo rojo y glitch al hover */}
+      <div className="ic-glitch-hover relative w-28 h-28 rounded-2xl bg-neutral-950/90 border border-red-500/45 shadow-[0_0_35px_rgba(239,68,68,0.28)] overflow-hidden flex items-center justify-center">
         <img
           src={avatarSrc}
           alt={profile?.display_name || 'Inv1c'}
@@ -44,44 +40,38 @@ async function LinkBioContent() {
         <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-[0_0_14px_rgba(239,68,68,0.35)]">
           {profile?.display_name || 'Inv1c'}
         </h1>
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-red-300/80">
+        <p className="text-sm text-red-300/80">
           @{profile?.username || 'Inv1c'}
         </p>
         {profile?.bio && (
-          <p className="text-sm pt-2 font-display ic-bio-shimmer tracking-[0.06em]">
-            {profile.bio}
-          </p>
+          <p className="text-sm pt-2 font-display ic-bio-shimmer tracking-[0.06em]">{profile.bio}</p>
         )}
       </div>
 
-      {filteredLinks.length > 0 && (
+      {/* Redes en píldora reactivas */}
+      {links && links.length > 0 && (
         <div className="w-full flex flex-col gap-3">
-          {filteredLinks.map((link, idx) => (
+          {links.filter((link) => !/correo|email|mail/i.test(link.title || "") && !(link.url || "").startsWith("mailto:")).map((link) => (
             <ReactiveLink
               key={link.id}
               href={link.url}
               external={!link.url.startsWith('mailto:')}
-              variant="social"
-              indexLabel={String(idx + 1).padStart(2, '0')}
-              className="w-full py-4 px-5 text-white font-display uppercase tracking-[0.14em] text-xs sm:text-sm"
-            >
-              <span>{link.platform || link.title}</span>
+             className="w-full py-4 px-5 rounded-xl border border-red-500/25 bg-neutral-950/75 backdrop-blur-md text-white font-display uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center hover:border-red-400/60 transition">
+              {link.platform || link.title}
             </ReactiveLink>
           ))}
         </div>
       )}
 
-      <div className="w-full mt-5 mb-1 flex items-center gap-3">
-        <span className="h-px flex-1 bg-red-500/30" />
-        <h2 className="font-display text-xs uppercase tracking-[0.24em] text-red-200/90">
-          Buy the plug
-        </h2>
-        <span className="h-px flex-1 bg-red-500/30" />
-      </div>
-
-      <div className="w-full flex flex-col gap-3 mb-6">
+      {/* Bloques principales */}
+        <div className="w-full mt-6 mb-2 text-center">
+          <h2 className="font-display text-xs uppercase tracking-[0.22em] text-red-200/80">
+            Buy the plug
+          </h2>
+        </div>
+        <div className="w-full flex flex-col gap-3 mb-7">
         {blocks && blocks.length > 0 ? (
-          blocks.map((block, idx) => {
+          blocks.map((block) => {
             if (block.type === 'divider') {
               return (
                 <div
@@ -99,24 +89,25 @@ async function LinkBioContent() {
                   key={block.id}
                   href={block.url}
                   external={true}
-                  variant={block.is_featured ? 'featured' : 'action'}
-                  indexLabel={`P${idx + 1}`}
-                  className="w-full py-4 px-5 text-white"
+                  className={`w-full py-4 px-5 rounded-xl border backdrop-blur-md text-center block ${
+                    block.is_featured
+                      ? 'bg-red-600/90 text-white border-red-400/70 shadow-[0_0_28px_rgba(220,38,38,0.35)]'
+                      : 'bg-neutral-950/75 text-white border-red-500/25'
+                  }`}
                 >
-                  <div className="flex flex-col items-center">
-                    <span className="font-display uppercase tracking-[0.14em] text-xs sm:text-sm font-semibold">
-                      {block.title}
-                    </span>
-                    {block.subtitle && (
-                      <span
-                        className={`text-xs mt-0.5 ${
-                          block.is_featured ? 'text-red-100/95' : 'text-neutral-300/80'
-                        }`}
-                      >
-                        {block.subtitle}
-                      </span>
-                    )}
+                  <div className="font-display uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <span>{block.title}</span>
+                    <span className="text-xs opacity-75">↗</span>
                   </div>
+                  {block.subtitle && (
+                    <div
+                      className={`text-xs mt-0.5 ${
+                        block.is_featured ? 'text-red-100' : 'text-neutral-400'
+                      }`}
+                    >
+                      {block.subtitle}
+                    </div>
+                  )}
                 </ReactiveLink>
               )
             }
@@ -124,7 +115,7 @@ async function LinkBioContent() {
             return (
               <div
                 key={block.id}
-                className="w-full py-3.5 px-5 rounded-xl bg-neutral-950/75 backdrop-blur-md border border-red-500/25 text-center"
+                className="w-full py-3.5 px-5 rounded-xl bg-neutral-950/70 backdrop-blur-md border border-neutral-800 text-center"
               >
                 <div className="font-semibold text-sm">{block.title}</div>
                 {block.subtitle && (
@@ -142,11 +133,11 @@ async function LinkBioContent() {
         )}
       </div>
 
-      {filteredLinks.length > 0 && (
-        <div className="w-full mt-3">
-          <ContactDropdown />
-        </div>
-      )}
+      {links && links.length > 0 && (
+          <div className="w-full mt-4">
+            <ContactDropdown />
+          </div>
+        )}
     </div>
   )
 }
