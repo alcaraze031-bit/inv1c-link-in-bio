@@ -44,7 +44,7 @@ async function LinkBioContent() {
           @{profile?.username || 'Inv1c'}
         </p>
         {profile?.bio && (
-          <p className="text-sm pt-2 font-display ic-bio-shimmer tracking-[0.06em]">{profile.bio}</p>
+          <p className="text-sm pt-2 font-display ic-bio-shimmer tracking-[0.06em] whitespace-pre-line">{profile.bio}</p>
         )}
       </div>
 
