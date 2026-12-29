@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes scanline-drift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(24px); }
+}
+
+@keyframes interference-bar {
+  0%, 100% { transform: translateY(-10%) scaleY(1); opacity: 0.12; }
+  45% { transform: translateY(48vh) scaleY(1.8); opacity: 0.32; }
+  50% { transform: translateY(50vh) scaleY(0.6); opacity: 0.08; }
+  80% { transform: translateY(82vh) scaleY(1.4); opacity: 0.22; }
+}
+
+@keyframes hologram-float {
+  0%, 100% { transform: translate(-50%, -46%) scale(1); filter: drop-shadow(0 0 28px rgba(239, 68, 68, 0.28)); }
+  50% { transform: translate(-50%, -52%) scale(1.025); filter: drop-shadow(0 0 42px rgba(244, 63, 94, 0.42)); }
+}
+
+@keyframes glitch-slice-a {
+  0%, 92%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+  93% { clip-path: inset(18% 0 58% 0); transform: translate(-4px, 0); }
+  95% { clip-path: inset(62% 0 14% 0); transform: translate(4px, 0); }
+  97% { clip-path: inset(38% 0 40% 0); transform: translate(-2px, 0); }
+}
+
+.ic-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: scanline-drift 1.8s linear infinite;
+}
+
+.ic-interference-bar {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(239, 68, 68, 0.22),
+    rgba(255, 255, 255, 0.14),
+    rgba(239, 68, 68, 0.22),
+    transparent
+  );
+  animation: interference-bar 6.5s ease-in-out infinite;
+}
+
+.ic-hologram-island {
+  animation: hologram-float 7s ease-in-out infinite;
+}
+
+.ic-glitch-hover:hover .ic-glitch-layer {
+  animation: glitch-slice-a 0.55s steps(2, end) infinite;
+}
+
+.ic-reactive-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ic-reactive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(239, 68, 68, 0.22),
+    transparent 65%
+  );
+}
+
+.ic-reactive-card:hover::before,
+.ic-reactive-card:active::before {
+  opacity: 1;
+}
+
+.ic-reactive-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(239, 68, 68, 0.55);
+  box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.35);
+}
+
+.ic-reactive-card:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-scanlines,
+  .ic-interference-bar,
+  .ic-hologram-island,
+  .ic-glitch-hover:hover .ic-glitch-layer {
+    animation: none !important;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+}
+
+@keyframes ic-text-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.ic-bio-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    rgba(229, 229, 229, 0.72) 0%,
+    rgba(229, 229, 229, 0.72) 38%,
+    #ffffff 48%,
+    #ffffff 52%,
+    rgba(248, 113, 113, 0.9) 58%,
+    rgba(229, 229, 229, 0.72) 68%,
+    rgba(229, 229, 229, 0.72) 100%
+  );
+  background-size: 220% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ic-text-shimmer 4.2s linear infinite;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+}
