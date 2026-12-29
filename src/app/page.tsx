@@ -56,7 +56,6 @@ async function LinkBioContent() {
               key={link.id}
               href={link.url}
               external={!link.url.startsWith('mailto:')}
-              className="px-4 py-2 rounded-full bg-neutral-950/75 backdrop-blur-md border border-red-500/25 text-xs font-medium capitalize text-neutral-100"
              className="w-full py-4 px-5 rounded-xl border border-red-500/25 bg-neutral-950/75 backdrop-blur-md text-white font-display uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center hover:border-red-400/60 transition">
               {link.platform || link.title}
             </ReactiveLink>
@@ -136,7 +135,7 @@ async function LinkBioContent() {
 
       {links && links.length > 0 && (
           <div className="w-full mt-4">
-            <ContactDropdown links={links} />
+            <ContactDropdown />
           </div>
         )}
     </div>
