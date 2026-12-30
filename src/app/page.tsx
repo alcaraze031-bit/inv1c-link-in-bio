@@ -1,3 +1,4 @@
+import { LaunchCountdown } from "@/components/LaunchCountdown"
 import { Suspense } from 'react'
 import { supabase } from '@/lib/supabase'
 import HologramBackdrop from '@/components/HologramBackdrop'
@@ -153,6 +154,9 @@ export default function Home() {
           </div>
         }
       >
+        <div className="relative z-10 w-full max-w-md">
+          <LaunchCountdown targetDate="2027-01-10T18:00:00+01:00" pluginName="TeamsPlugin" />
+        </div>
         <LinkBioContent />
       </Suspense>
     </main>
